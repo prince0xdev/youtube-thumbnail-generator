@@ -4,7 +4,6 @@
  * @returns {string} - La taille correspondante (xs, md, xl, 2xl, 5xl)
  */
 export function formatSize(number) {
-    // Divise le nombre par 20
     const divided = number / 20;
   
     if (divided >= 0 && divided < 1) {
@@ -18,7 +17,7 @@ export function formatSize(number) {
     } else if (divided >= 4 && divided <= 5) {
       return '3xl';
     } else {
-      return 'Invalid number'; // Pour les nombres hors de l'intervalle 0 à 100
+      return 'Invalid number';
     }
   }
   

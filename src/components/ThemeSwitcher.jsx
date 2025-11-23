@@ -2,17 +2,17 @@ import { useEffect } from 'react';;
 import { themeChange } from 'theme-change';
 
 const ThemeSwitcher = () => {
-    
 
-useEffect(() => {
+
+  useEffect(() => {
     themeChange(false)
     // 👆 false parameter is required for react project
   }, [])
   return (
     <div className="p-5  flex items-center justify-center">
       <label className="swap swap-rotate">
-          {/* this hidden checkbox controls the state */}
-        <input type="checkbox" data-toggle-theme="dark,light" data-act-class="ACTIVECLASS"/>
+        {/* this hidden checkbox controls the state */}
+        <input type="checkbox" data-toggle-theme="dark,light" data-act-class="ACTIVECLASS" />
 
         {/* sun icon */}
         <svg

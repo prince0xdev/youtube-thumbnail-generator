@@ -10,6 +10,7 @@ const simulateAsyncOperation = () => {
     const promise = new Promise((resolve) => {
         setTimeout(() => resolve("Données chargées !"), 2000);
     });
+
     toast.promise(
         promise,
         {
@@ -64,19 +65,20 @@ function SettingBar() {
         setIsCopying,
     } = useSettingBarStore();
 
-    const {channel, title} = useThumbnailDataStore();
+    const { channel, title } = useThumbnailDataStore();
 
     const handleDownloadImage = async () => {
-		const node = document.querySelector('#thumbnail');
-		const dataUrl = await domToPng(node, {
-			scale: 1 + (size/20 || 1),
-			quality: 1,
-		});
-		const a = document.createElement('a');
-		a.href = dataUrl;
-		a.download = `ytb-${channel}-${title}.png`;
-		a.click();
+        const node = document.querySelector('#thumbnail');
+        const dataUrl = await domToPng(node, {
+            scale: 1 + (size / 20 || 1),
+            quality: 1,
+        });
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = `ytb-${channel}-${title}.png`;
+        a.click();
     };
+
 
     const handleChangeUrl = (e) => {
         setUrl(e.target.value);
@@ -250,13 +252,13 @@ function SettingBar() {
             <div className="flex items-center justify-between w-full py-2 px-3">
                 <button onClick={simulateAsyncOperation} className="border-[1px] hover:scale-90 border-neutral-800 bg-neutral-800 p-2 rounded-md w-[100px] flex items-center justify-center ">Copy</button>
                 <button onClick={handleDownloadImage} className="border-[1px] hover:scale-90 bg-neutral-800 border-neutral-800 p-2 rounded-md flex items-center justify-center ">Download</button>
-            </div>
+            </div>  
 
             <div className="divider divider-neutral my-0"></div>
 
             <div>
                 <h1 className="text-sm text-center p-3">
-                    Project by <a className="text-amber-500" target="blank" href="https://www.linkedin.com/in/prince-ekpinse-developpement-front-end/">@Prince</a>, source code available on <a className="text-amber-500" target="blank" href="https://github.com/prince-dev41/yt-thumbnail-generator.git">Github</a>.
+                    Project by <a className="text-amber-500" target="blank" href="https://www.linkedin.com/in/prince-ekpinse/">@Prince</a>, source code available on <a className="text-amber-500" target="blank" href="https://github.com/prince0xdev/yt-thumbnail-generator.git">Github</a>.
                 </h1>
             </div>
         </div>

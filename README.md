@@ -1,108 +1,125 @@
 # YT Thumbnail Generator
 
-YT Thumbnail Generator est un outil open-source permettant de générer des miniatures personnalisées pour des vidéos YouTube. Ce projet utilise React, Zustand pour la gestion d'état, et l'API YouTube pour extraire des données nécessaires. Contribuez pour améliorer l'outil ou ajoutez vos propres fonctionnalités !
+**YT Thumbnail Generator** is an open-source tool for creating custom YouTube thumbnails.
+The project is built with **React**, uses **Zustand** for state management, and integrates with the **YouTube Data API** to fetch video information.
+Contributions are welcome — feel free to improve the tool or add new features!
 
 ---
 
-## Fonctionnalités
+## Features
 
-- **Recherche de vidéos YouTube :** Permet de rechercher des vidéos directement via l'API YouTube.
-- **Génération de miniatures :** Créez des miniatures personnalisées en fonction de vos préférences.
-- **Personnalisation facile :** Afficher ou non certains élements commme le logo, les statistiques et autres.
-- **Stockage d'état local :** La gestion d'état est assurée avec Zustand pour des performances optimales.
+* **YouTube Video Search:** Search for videos directly using the YouTube Data API v3.
+* **Thumbnail Generation:** Create fully customizable thumbnails based on your preferences.
+* **Easy Customization:** Toggle elements such as the logo, statistics, and more.
+* **Local State Management:** Zustand ensures fast and reliable state handling.
+* **Future Enhancements:** New features will be added soon — suggestions are encouraged!
 
 ---
 
 ## Installation
 
-Pour utiliser ou contribuer à ce projet, suivez ces étapes :
+To use or contribute to this project, follow these steps:
 
-1. Clonez ce dépôt :
+1. Clone the repository:
+
    ```bash
-   git clone https://github.com/prince-dev41/yt-thumbnail-generator.git
+   git clone https://github.com/prince0xdev/youtube-thumbnail-generator.git
    ```
 
-2. Naviguez dans le dossier du projet :
+2. Navigate into the project directory:
+
    ```bash
    cd yt-thumbnail-generator
    ```
 
-3. Installez les dépendances :
+3. Install dependencies:
+
    ```bash
    npm install
-   # ou
+   # or
    yarn install
    ```
 
-4. Lancez l'application en mode développement :
+4. Start the development server:
+
    ```bash
    npm run dev
-   # ou
+   # or
    yarn dev
    ```
 
-5. Ouvrez votre navigateur à l'adresse suivante :
+5. Open your browser at:
+
    ```
    http://localhost:5173
    ```
 
 ---
 
-## Configuration de l'API YouTube
+## YouTube API Configuration
 
-1. Créez un projet sur la [Google Cloud Console](https://console.cloud.google.com/).
-2. Activez l'API YouTube Data v3.
-3. Générez une clé API.
-4. Ajoutez la clé API dans un fichier `.env` à la racine du projet :
+1. Create a project on the [Google Cloud Console](https://console.cloud.google.com/).
+2. Enable the **YouTube Data API v3**.
+3. Generate an API key.
+4. Add your API key to a `.env` file at the project root:
+
    ```env
-  VITE_API_YOUTUBE=Votre_Clé_API
+   VITE_API_YOUTUBE=Your_API_Key
    ```
 
 ---
 
-## Contribution
+## Contributing
 
-Les contributions sont les bienvenues ! Voici comment commencer :
+Contributions are welcome! To get started:
 
-1. Forkez le dépôt.
-2. Créez une branche pour vos modifications :
+1. Fork the repository.
+2. Create a new branch for your feature or fix:
+
    ```bash
-   git checkout -b ma-fonctionnalite
+   git checkout -b my-feature
    ```
-3. Effectuez vos modifications.
-4. Commitez vos changements :
+3. Make your changes.
+4. Commit your updates:
+
    ```bash
-   git commit -m "Ajout de ma fonctionnalité"
+   git commit -m "Add my feature"
    ```
-5. Poussez vos modifications vers votre fork :
+5. Push your branch:
+
    ```bash
-   git push origin ma-fonctionnalite
+   git push origin my-feature
    ```
-6. Créez une Pull Request dans le dépôt principal.
+6. Open a **Pull Request** on the main repository.
 
 ---
 
-## Stack Technologique
+## Tech Stack
 
-- **Frontend :** React + Vite
-- **Gestion d'État :** Zustand
-- **API :** YouTube Data API v3
-
----
-
-## Licence
-
-Ce projet est sous licence MIT. Consultez le fichier [LICENSE](./LICENSE) pour plus d'informations.
+* **Frontend:** React + Vite
+* **State Management:** Zustand
+* **API:** YouTube Data API v3
+* **Deployment:** Netlify
 
 ---
 
-## Remerciements
+## License
 
-Merci à tous ceux qui contribuent à ce projet et à la communauté open-source en général !
+This project is licensed under the **MIT License**.
+See the [LICENSE](./LICENSE) file for more information.
+
+---
+
+## Acknowledgements
+
+Thank you to all contributors and to the open-source community for supporting this project!
 
 ---
 
 ## Contact
 
-Si vous avez des questions ou des suggestions, n'hésitez pas à me contacter sur [LinkedIn]([(https://www.linkedin.com/in/prince-ekpinse-developpement-front-end/)]) ou ouvrez une issue sur GitHub.
+If you have questions or suggestions, feel free to reach out on
+**[LinkedIn](https://www.linkedin.com/in/prince-ekpinse/)**
+or open an issue on **[GitHub](https://github.com/prince0xdev/yt-thumbnail-generator)**.
 
+We look forward to hearing your feedback!
