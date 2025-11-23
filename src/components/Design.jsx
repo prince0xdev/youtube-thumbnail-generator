@@ -30,10 +30,10 @@ function Design() {
     title,
     thumbnailImage,
     authorPhoto,
-    authorPhotoLocal,
-    thumbnailLogoLocal,
-    setAuthorPhotoLocal,
-    setLocalThumbnailImage,
+    // authorPhotoLocal,
+    // thumbnailLogoLocal,
+    // setAuthorPhotoLocal,
+    // setLocalThumbnailImage,
   } = useThumbnailDataStore();
 
   const {
@@ -73,7 +73,7 @@ function Design() {
         title: video.snippet.title,
         thumbnailImage: thumbnailUrl,
         authorPhoto: channelDetails ? channelDetails.channelThumbnail : "/default-author.jpg",
-        // authorPhotoLocal: await imageToBase64(authorPhoto),
+        authorPhotoLocal: await imageToBase64(authorPhoto),
       };
 
       videoDetails.setLocalThumbnailImage = await imageToBase64(thumbnailUrl);
@@ -88,7 +88,7 @@ function Design() {
 
   const imageToBase64 = async (url) => {
     try {
-      const response = await fetch(url, { mode: "cors" });
+      const response = await fetch(url, { mode: "no-cors" });
       if (!response.ok) throw new Error(`Image fetch error: ${response.status}`);
       const imageData = await response.arrayBuffer();
       const mimeType = response.headers.get("Content-Type") || "image/png";
@@ -159,7 +159,7 @@ function Design() {
         <div
           style={{
             borderRadius: isAdvance ? `${rounding / 1.35}px` : "",
-            // backgroundImage: `url(${thumbnailImage})`,
+            backgroundImage: `url(${thumbnailImage})`,
           }}
           className="flex flex-col relative overflow-hidden rounded-[25px]"
         >
