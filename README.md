@@ -1,125 +1,63 @@
-# YT Thumbnail Generator
+# YouTube Thumbnail Generator
 
-**YT Thumbnail Generator** is an open-source tool for creating custom YouTube thumbnails.
-The project is built with **React**, uses **Zustand** for state management, and integrates with the **YouTube Data API** to fetch video information.
-Contributions are welcome — feel free to improve the tool or add new features!
+Paste a YouTube link and get a clean video card. Style it, then copy it or download it in the format of each social network.
 
----
+**Live:** https://yt-thumbnail-generator.netlify.app
 
 ## Features
 
-* **YouTube Video Search:** Search for videos directly using the YouTube Data API v3.
-* **Thumbnail Generation:** Create fully customizable thumbnails based on your preferences.
-* **Easy Customization:** Toggle elements such as the logo, statistics, and more.
-* **Local State Management:** Zustand ensures fast and reliable state handling.
-* **Future Enhancements:** New features will be added soon — suggestions are encouraged!
+- **Any YouTube link:** watch, youtu.be, shorts, live and embed links. Paste it anywhere on the page.
+- **An export you can trust:** the preview and the file come from the same drawing, so they are always identical.
+- **Copy, download or share:** PNG (with transparency), JPG or WebP, in HD or 4K.
+- **Formats:** card, 1:1, 4:5, 16:9 and 9:16.
+- **Ready-made styles:** each one is shown with your own video.
+- **Backgrounds:** transparent, blurred thumbnail, colours taken from the thumbnail, gradients or any colour.
+- **Editable texts:** title, channel, views and duration.
+- **Your own image:** test a thumbnail before you publish it.
+- **Recent videos and settings** are kept in the browser.
+- English and French, light and dark, phone and desktop.
 
----
+## Run it
 
-## Installation
+You need Node 22 or later.
 
-To use or contribute to this project, follow these steps:
+```bash
+npm install
+npm run dev
+```
 
-1. Clone the repository:
+The site reads the videos with the YouTube Data API v3. Put your key in `.env`:
 
-   ```bash
-   git clone https://github.com/prince0xdev/youtube-thumbnail-generator.git
-   ```
+```env
+VITE_API_YOUTUBE=your_key
+```
 
-2. Navigate into the project directory:
+This key ends up in the browser, so restrict it to your own domain in the Google Cloud Console.
 
-   ```bash
-   cd yt-thumbnail-generator
-   ```
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the site on your computer |
+| `npm run check` | Runs the linter, the type check and the build |
+| `npm run preview` | Serves the built site |
 
-3. Install dependencies:
+## How it is organised
 
-   ```bash
-   npm install
-   # or
-   yarn install
-   ```
+```
+src/
+  lib/card/     The drawing of the card: positions, texts, background
+  lib/          YouTube, export, image loading, texts in both languages
+  store/        Settings and videos, saved in the browser
+  components/   The screen: preview, settings, layout and shared parts
+```
 
-4. Start the development server:
-
-   ```bash
-   npm run dev
-   # or
-   yarn dev
-   ```
-
-5. Open your browser at:
-
-   ```
-   http://localhost:5173
-   ```
-
----
-
-## YouTube API Configuration
-
-1. Create a project on the [Google Cloud Console](https://console.cloud.google.com/).
-2. Enable the **YouTube Data API v3**.
-3. Generate an API key.
-4. Add your API key to a `.env` file at the project root:
-
-   ```env
-   VITE_API_YOUTUBE=Your_API_Key
-   ```
-
----
+Built with React 19, Vite, TypeScript, Tailwind CSS 4, HeroUI 3 and Zustand.
 
 ## Contributing
 
-Contributions are welcome! To get started:
+Contributions are welcome. Fork the repository, create a branch, run `npm run check`, then open a pull request.
 
-1. Fork the repository.
-2. Create a new branch for your feature or fix:
+## Credits
 
-   ```bash
-   git checkout -b my-feature
-   ```
-3. Make your changes.
-4. Commit your updates:
+Idea by BastiUi, challenge by Benjamin Code. Made by [Prince Ekpinse](https://prince0xdev.vercel.app).
 
-   ```bash
-   git commit -m "Add my feature"
-   ```
-5. Push your branch:
-
-   ```bash
-   git push origin my-feature
-   ```
-6. Open a **Pull Request** on the main repository.
-
----
-
-## Tech Stack
-
-* **Frontend:** React + Vite
-* **State Management:** Zustand
-* **API:** YouTube Data API v3
-* **Deployment:** Netlify
-
----
-
-## License
-
-This project is licensed under the **MIT License**.
-See the [LICENSE](./LICENSE) file for more information.
-
----
-
-## Acknowledgements
-
-Thank you to all contributors and to the open-source community for supporting this project!
-
----
-
-## Contact
-
-If you have questions or suggestions, feel free to reach out on
-**[LinkedIn](https://www.linkedin.com/in/prince-ekpinse/)**
-or open an issue on **[GitHub](https://github.com/prince0xdev/yt-thumbnail-generator)**.
-
-We look forward to hearing your feedback!
+Released under the [MIT License](./LICENSE).
