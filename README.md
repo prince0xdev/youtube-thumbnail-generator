@@ -58,6 +58,6 @@ Contributions are welcome. Fork the repository, create a branch, run `npm run ch
 
 ## Credits
 
-Idea by BastiUi, challenge by Benjamin Code. Made by [Prince Ekpinse](https://prince0xdev.vercel.app).
+Idea by BastiUi, challenge by Benjamin Code. Made by [Prince Ekpinse](https://www.ekpinse.me).
 
 Released under the [MIT License](./LICENSE).

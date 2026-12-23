@@ -9,7 +9,7 @@ export function Footer() {
       <p>{t.footer.idea}</p>
       <p>
         {t.footer.by}{" "}
-        <a className={link} href="https://prince0xdev.vercel.app" target="_blank" rel="noreferrer">
+        <a className={link} href="https://www.ekpinse.me" target="_blank" rel="noreferrer">
           Prince Ekpinse
         </a>
         {" · "}
