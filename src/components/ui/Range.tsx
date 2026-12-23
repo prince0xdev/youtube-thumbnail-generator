@@ -6,11 +6,12 @@ type Props = {
   min?: number;
   max: number;
   unit?: string;
+  isDisabled?: boolean;
   onChange: (value: number) => void;
 };
 
-export const Range = ({ label, value, min = 0, max, unit = "", onChange }: Props) => (
-  <Slider value={value} minValue={min} maxValue={max} onChange={(next) => onChange(Number(next))}>
+export const Range = ({ label, value, min = 0, max, unit = "", isDisabled, onChange }: Props) => (
+  <Slider isDisabled={isDisabled} value={value} minValue={min} maxValue={max} onChange={(next) => onChange(Number(next))}>
     <Label>{label}</Label>
     <Slider.Output className="text-muted">{`${value}${unit}`}</Slider.Output>
     <Slider.Track>

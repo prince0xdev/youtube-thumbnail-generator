@@ -13,7 +13,7 @@ export const fr: Texts = {
   },
   preview: { label: "Aperçu de la carte", recent: "Vidéos récentes", loading: "Chargement de la vidéo" },
   tabs: { style: "Style", texts: "Contenu", background: "Fond" },
-  presets: { label: "Styles tout prêts", classic: "Classique", night: "Nuit", blur: "Flou", auto: "Couleurs", story: "Story" },
+  presets: { label: "Styles tout prêts", classic: "Simple", night: "Nuit", blur: "Flou", auto: "Couleurs", story: "Story" },
   style: {
     theme: "Thème",
     light: "Clair",
@@ -51,6 +51,7 @@ export const fr: Texts = {
     custom: "Choisir une couleur",
     colour: "Couleur",
     margin: "Espace autour",
+    bare: "Seule la carte arrondie est exportée, sans ombre et sans rien autour.",
   },
   export: {
     quality: "Taille",

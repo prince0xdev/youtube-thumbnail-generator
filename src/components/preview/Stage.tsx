@@ -12,7 +12,7 @@ export function Stage({ scene, isReady }: { scene: Scene; isReady: boolean }) {
     <section
       aria-label={t.preview.label}
       aria-busy={isWaiting}
-      className="checker grid h-[38dvh] place-items-center overflow-hidden rounded-xl p-3 max-lg:sticky max-lg:top-0 max-lg:z-10 max-lg:shadow-lg sm:h-[44dvh] sm:p-5 lg:h-[calc(100dvh-20rem)] lg:min-h-96"
+      className="checker grid h-[38dvh] grid-cols-1 grid-rows-1 place-items-center overflow-hidden rounded-xl p-3 max-lg:sticky max-lg:top-0 max-lg:z-10 max-lg:shadow-lg sm:h-[44dvh] sm:p-5 lg:h-auto lg:min-h-0 lg:flex-1"
     >
       {isWaiting ? (
         <CardSkeleton label={t.preview.loading} />

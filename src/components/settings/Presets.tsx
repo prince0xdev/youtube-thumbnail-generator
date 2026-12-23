@@ -15,7 +15,7 @@ export function Presets({ scene }: { scene: Scene }) {
   );
   const now = JSON.stringify(style);
   return (
-    <div role="group" aria-label={t.presets.label} className="grid grid-cols-5 gap-2">
+    <div role="group" aria-label={t.presets.label} className="grid shrink-0 grid-cols-5 gap-2">
       {PRESETS.map((preset, i) => (
         <button
           key={preset.id}

@@ -15,9 +15,9 @@ const TABS = [
 export function Settings({ scene }: { scene: Scene }) {
   const t = useTexts();
   return (
-    <section className="grid min-w-0 grid-cols-1 gap-5 rounded-xl bg-surface p-4 sm:p-5">
+    <section className="flex min-w-0 flex-col gap-5 rounded-xl bg-surface p-4 sm:p-5 lg:min-h-0">
       <Presets scene={scene} />
-      <Tabs>
+      <Tabs className="lg:min-h-0 lg:flex-1">
         <Tabs.ListContainer>
           <Tabs.List aria-label={t.tabs.style}>
             {TABS.map(([id]) => (
@@ -29,7 +29,7 @@ export function Settings({ scene }: { scene: Scene }) {
           </Tabs.List>
         </Tabs.ListContainer>
         {TABS.map(([id, Content]) => (
-          <Tabs.Panel key={id} id={id} className="px-0 pt-4 pb-0">
+          <Tabs.Panel key={id} id={id} className="px-0 pt-4 pb-0 lg:-mx-5 lg:-mb-5 lg:w-[calc(100%+2.5rem)] lg:max-w-none lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:px-5 lg:pb-5">
             <Content />
           </Tabs.Panel>
         ))}

@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import { Button } from "@/components/ui/Button";
 import { Choice } from "@/components/ui/Choice";
 import { layoutOf, sizeOf } from "@/lib/card/layout";
-import type { Scene } from "@/lib/card/types";
+import { isBare, type Scene } from "@/lib/card/types";
 import { canShare, copyFile, makeFile, saveFile, type FileType } from "@/lib/export";
 import { useTexts } from "@/lib/i18n";
 import { useFonts } from "@/lib/use-fonts";
@@ -29,7 +29,11 @@ function useSize(scene: Scene, quality: number) {
 
 export function ExportBar({ scene, isReady }: { scene: Scene; isReady: boolean }) {
   const t = useTexts().export;
-  const { quality, type, set } = useSettings();
+  const { quality, type: wanted, set } = useSettings();
+  // JPG has no transparency.
+  const isJpgOff = isBare(scene.style);
+  const type = isJpgOff && wanted === "jpeg" ? "png" : wanted;
+  const types = TYPES.map((item) => ({ ...item, isDisabled: isJpgOff && item.id === "jpeg" }));
   const size = useSize(scene, quality);
 
   const download = () =>
@@ -59,7 +63,7 @@ export function ExportBar({ scene, isReady }: { scene: Scene; isReady: boolean }
 
   const isOff = !isReady;
   return (
-    <section className="flex flex-wrap items-center gap-3 rounded-xl bg-surface p-3">
+    <section className="flex flex-wrap items-center gap-3 rounded-xl bg-surface p-3 lg:shrink-0">
       <Choice
         isLabelHidden
         label={t.quality}
@@ -70,7 +74,7 @@ export function ExportBar({ scene, isReady }: { scene: Scene; isReady: boolean }
         ]}
         onChange={(value) => set({ quality: Number(value) })}
       />
-      <Choice isLabelHidden label={t.type} value={type} options={TYPES} onChange={(next) => set({ type: next })} />
+      <Choice isLabelHidden label={t.type} value={type} options={types} onChange={(next) => set({ type: next })} />
       <span className="text-sm text-muted tabular-nums">{size}</span>
       <div className="flex flex-1 flex-wrap gap-2 sm:justify-end">
         {hasShare && (

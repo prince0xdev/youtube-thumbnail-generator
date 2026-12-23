@@ -1,6 +1,6 @@
 import { Choice } from "@/components/ui/Choice";
 import { Range } from "@/components/ui/Range";
-import type { Format } from "@/lib/card/types";
+import { isBare, type Format } from "@/lib/card/types";
 import { useTexts } from "@/lib/i18n";
 import { useSettings } from "@/store/settings";
 import { ColourChoice } from "./ColourChoice";
@@ -21,7 +21,8 @@ export function BackgroundTab() {
       />
       <ColourChoice value={style.background} onChange={(background) => setStyle({ background })} />
       <CustomColour value={style.background} onChange={(background) => setStyle({ background })} />
-      <Range label={t.margin} max={100} value={style.margin} onChange={(margin) => setStyle({ margin })} />
+      {isBare(style) && <p className="text-sm text-muted">{t.bare}</p>}
+      <Range label={t.margin} isDisabled={isBare(style)} max={100} value={style.margin} onChange={(margin) => setStyle({ margin })} />
     </div>
   );
 }

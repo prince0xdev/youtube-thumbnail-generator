@@ -8,7 +8,7 @@ export function Header() {
   const { lang, isDark, set } = useSettings();
   const mode = isDark ? t.ui.toLight : t.ui.toDark;
   return (
-    <header className="flex items-center gap-3 py-5">
+    <header className="flex items-center gap-3 py-5 lg:py-4">
       <img src="/logo.svg" alt="" className="size-10 shrink-0" />
       <div className="min-w-0 flex-1">
         <h1 className="truncate text-lg leading-tight font-semibold">

@@ -11,7 +11,7 @@ Paste a YouTube link and get a clean video card. Style it, then copy it or downl
 - **Copy, download or share:** PNG (with transparency), JPG or WebP, in HD or 4K.
 - **Formats:** card, 1:1, 4:5, 16:9 and 9:16.
 - **Ready-made styles:** each one is shown with your own video.
-- **Backgrounds:** transparent, blurred thumbnail, colours taken from the thumbnail, gradients or any colour.
+- **Backgrounds:** transparent (the rounded card alone), blurred thumbnail, colours taken from the thumbnail, gradients or any colour.
 - **Editable texts:** title, channel, views and duration.
 - **Your own image:** test a thumbnail before you publish it.
 - **Recent videos and settings** are kept in the browser.

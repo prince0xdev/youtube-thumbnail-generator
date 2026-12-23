@@ -17,6 +17,9 @@ export type Style = {
   background: string;
 };
 
+/** Transparent means the card alone: a shadow or a space around would leave a grey halo on another page. */
+export const isBare = (style: Style) => style.background === "none";
+
 export type Texts = { title: string; channel: string; stats: string; duration: string };
 
 export type Scene = {

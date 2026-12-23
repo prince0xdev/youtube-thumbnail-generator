@@ -27,11 +27,11 @@ export function App() {
   }, []);
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-[88rem] flex-col px-4 sm:px-6">
+    <div className="mx-auto flex min-h-dvh max-w-[88rem] flex-col px-4 sm:px-6 lg:h-dvh lg:min-h-[34rem]">
       <Header />
-      <main className="grid flex-1 grid-cols-1 content-start items-start gap-4 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-6">
-        {/* On a phone the parts follow each other, so the preview can stay in sight while scrolling. */}
-        <div className="min-w-0 gap-4 max-lg:contents lg:sticky lg:top-4 lg:grid lg:grid-cols-1">
+      {/* On a computer both sides stay in place and only the settings scroll. On a phone the page scrolls. */}
+      <main className="grid flex-1 grid-cols-1 content-start gap-4 lg:min-h-0 lg:grid-cols-[minmax(0,1fr)_21rem] lg:grid-rows-1 lg:content-stretch lg:gap-6 xl:grid-cols-[minmax(0,1fr)_24rem]">
+        <div className="gap-4 max-lg:contents lg:flex lg:min-h-0 lg:min-w-0 lg:flex-col">
           <LinkField isImageMissing={isImageMissing} />
           <Stage scene={scene} isReady={isReady} />
           <ExportBar scene={scene} isReady={isReady} />
@@ -40,7 +40,7 @@ export function App() {
         <Settings scene={scene} />
       </main>
       <Footer />
-      <Toast.Provider placement="top" />
+      <Toast.Provider placement="bottom" />
     </div>
   );
 }

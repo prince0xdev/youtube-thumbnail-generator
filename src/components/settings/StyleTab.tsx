@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/Button";
 import { Choice } from "@/components/ui/Choice";
 import { Range } from "@/components/ui/Range";
 import { Toggle } from "@/components/ui/Toggle";
+import { isBare } from "@/lib/card/types";
 import { useTexts } from "@/lib/i18n";
 import { useSettings } from "@/store/settings";
 
@@ -31,7 +32,7 @@ export function StyleTab() {
         <Range label={t.rounding} max={48} value={style.rounding} onChange={(rounding) => setStyle({ rounding })} />
         <Range label={t.textSize} min={12} max={26} value={style.textSize} onChange={(textSize) => setStyle({ textSize })} />
         <Range label={t.padding} max={32} value={style.padding} onChange={(padding) => setStyle({ padding })} />
-        <Range label={t.shadow} max={100} value={style.shadow} onChange={(shadow) => setStyle({ shadow })} />
+        <Range label={t.shadow} isDisabled={isBare(style)} max={100} value={style.shadow} onChange={(shadow) => setStyle({ shadow })} />
       </div>
       <Button fullWidth variant="tertiary" icon={<RotateCcw />} onPress={() => applyPreset({})}>
         {t.reset}

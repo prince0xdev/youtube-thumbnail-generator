@@ -1,7 +1,7 @@
 import { cover, drawBackground } from "./background";
 import { AVATAR, CARD, layoutOf, sizeOf, type Layout } from "./layout";
 import { cut, font } from "./text";
-import type { Scene } from "./types";
+import { isBare, type Scene } from "./types";
 
 type Ctx = CanvasRenderingContext2D;
 
@@ -34,7 +34,7 @@ function box(ctx: Ctx, x: number, y: number, w: number, h: number, radius: numbe
 
 function drawPaper(ctx: Ctx, { style }: Scene, { height }: Layout, scale: number) {
   ctx.save();
-  if (style.shadow) {
+  if (style.shadow && !isBare(style)) {
     ctx.shadowColor = `rgb(0 0 0 / ${0.12 + style.shadow / 280})`;
     ctx.shadowBlur = style.shadow * 0.5 * scale;
     ctx.shadowOffsetY = style.shadow * 0.18 * scale;

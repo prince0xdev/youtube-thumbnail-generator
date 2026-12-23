@@ -11,7 +11,7 @@ export const en = {
   },
   preview: { label: "Preview of the card", recent: "Recent videos", loading: "Loading the video" },
   tabs: { style: "Style", texts: "Content", background: "Background" },
-  presets: { label: "Ready-made styles", classic: "Classic", night: "Night", blur: "Blur", auto: "Colours", story: "Story" },
+  presets: { label: "Ready-made styles", classic: "Simple", night: "Night", blur: "Blur", auto: "Colours", story: "Story" },
   style: {
     theme: "Theme",
     light: "Light",
@@ -49,6 +49,7 @@ export const en = {
     custom: "Choose a colour",
     colour: "Colour",
     margin: "Space around",
+    bare: "Only the rounded card is exported, with no shadow and nothing around it.",
   },
   export: {
     quality: "Size",

@@ -5,7 +5,7 @@ const link = "font-medium text-accent-soft-foreground underline-offset-4 hover:u
 export function Footer() {
   const t = useTexts();
   return (
-    <footer className="flex flex-wrap justify-between gap-x-6 gap-y-2 py-6 text-sm text-muted">
+    <footer className="flex flex-wrap justify-between gap-x-6 gap-y-2 py-6 lg:py-4 text-sm text-muted">
       <p>{t.footer.idea}</p>
       <p>
         {t.footer.by}{" "}

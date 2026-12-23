@@ -1,5 +1,5 @@
 import { font, wrap } from "./text";
-import type { Format, Scene } from "./types";
+import { isBare, type Format, type Scene } from "./types";
 
 export const CARD = 400;
 export const AVATAR = 40;
@@ -11,7 +11,8 @@ export type Layout = ReturnType<typeof layoutOf>;
 
 /** Every position of the card, in units where the card is 400 wide. */
 export function layoutOf(ctx: CanvasRenderingContext2D, { style, texts }: Scene) {
-  const { padding, textSize, margin } = style;
+  const { padding, textSize } = style;
+  const margin = isBare(style) ? 0 : style.margin;
   const thumb = { w: CARD - padding * 2, h: ((CARD - padding * 2) * 9) / 16 };
   // With no padding the texts would touch the border of the card.
   const side = Math.max(padding, 12);

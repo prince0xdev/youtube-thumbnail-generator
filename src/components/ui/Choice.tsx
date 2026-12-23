@@ -5,7 +5,7 @@ type Props<T extends string> = {
   label: string;
   isLabelHidden?: boolean;
   value: T;
-  options: { id: T; label: ReactNode }[];
+  options: { id: T; label: ReactNode; isDisabled?: boolean }[];
   onChange: (value: T) => void;
 };
 
@@ -23,7 +23,7 @@ export function Choice<T extends string>({ label, isLabelHidden, value, options,
         onSelectionChange={(keys) => onChange([...keys][0] as T)}
       >
         {options.map((option) => (
-          <ToggleButton key={option.id} id={option.id} className="px-2">
+          <ToggleButton key={option.id} id={option.id} isDisabled={option.isDisabled} className="px-2">
             {option.label}
           </ToggleButton>
         ))}
